@@ -1,0 +1,76 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local config selected by the operator (keep the tracked placeholder instead)
+config/roi.local.json
+
+# Captured data and generated crops
+data/metadata.csv
+data/raw/**/*.png
+data/raw/**/*.jpg
+data/raw/**/*.jpeg
+data/roi/**
+data/roi_32/**
+data/splits/**
+!data/**/.gitkeep
+
+# Training artifacts
+models/*.pt
+models/*.pth
+!models/.gitkeep
+tb/vectors/*.hex
+tb/vectors/*.npz
+tb/vectors/expected.csv
+
+# Results
+results/**/*.csv
+results/**/*.json
+results/**/*.png
+results/**/*.jpg
+results/**/*.jpeg
+results/**/*.pgm
+results/**/*.bin
+results/**/*.rpt
+results/**/*.vcd
+results/demo_recordings/*
+!results/.gitkeep
+!results/demo_recordings/.gitkeep
+
+# Vendor board documents and archives (redistribution rights are unclear)
+docs/board/
+
+# Generated Vivado project folders (keep Tcl/RTL/XDC sources)
+fpga/vivado/**/build_*/
+fpga/vivado/**/build/
+fpga/vivado/**/.Xil/
+NA/
+
+# Compiled hardware/software outputs
+*.bit
+*.elf
+*.o
+*.a
+*.so
+*.d
+*.bin
+
+# Vivado build output (sources in fpga/vivado/ stay tracked)
+fpga/vivado/**/build_codex/
+build/
+firmware/esp32s3_ov2640_uvc/sdkconfig
+firmware/esp32s3_ov2640_uvc/sdkconfig.old
+firmware/esp32s3_ov2640_uvc/dependencies.lock
+firmware/esp32s3_ov2640_uvc/managed_components/
+obj_dir/
+*.jou
+*.log
+*.str
+.Xil/
+*.cache/
+*.runs/
+*.hw/
+*.ip_user_files/
+*.sim/
+!fpga/vivado/.gitkeep

@@ -1,0 +1,337 @@
+{
+  "activation_quantization": "per-tensor symmetric int8, zero_point=0, ReLU clamps to [0,127]",
+  "calibration": {
+    "method": "global maximum absolute post-ReLU activation over calibration set",
+    "samples": 660,
+    "split": "train"
+  },
+  "created_utc": "2026-11-04T09:44:25+00:00",
+  "format": "pcb-tinycnn-int8",
+  "input": {
+    "dtype": "uint8",
+    "layout": "raster row-major, row before column",
+    "real_range": [
+      0.0,
+      1.0
+    ],
+    "scale": 0.00392156862745098,
+    "shape": [
+      1,
+      32,
+      32
+    ],
+    "zero_point": 0
+  },
+  "label_map": {
+    "MISSING": 1,
+    "PRESENT": 0
+  },
+  "layers": [
+    {
+      "accumulator": {
+        "dtype": "int32",
+        "max_abs_bound": 197497
+      },
+      "bias": {
+        "dtype": "int32",
+        "file": "conv1_b.mem",
+        "shape": [
+          4
+        ]
+      },
+      "conv": {
+        "cross_correlation": true,
+        "kernel": [
+          3,
+          3
+        ],
+        "padding": 0,
+        "stride": 1
+      },
+      "input": {
+        "dtype": "uint8",
+        "scale": 0.00392156862745098,
+        "shape": [
+          1,
+          32,
+          32
+        ],
+        "zero_point": 0
+      },
+      "input_scale": 0.00392156862745098,
+      "name": "conv1",
+      "output": {
+        "activation": "relu",
+        "dtype": "int8",
+        "real_max": [
+          0.0,
+          3.0028696060180664
+        ],
+        "scale": 0.02364464256707139,
+        "shape": [
+          4,
+          30,
+          30
+        ],
+        "zero_point": 0
+      },
+      "output_scale": 0.02364464256707139,
+      "requant": {
+        "formula": "clamp((acc * multiplier + 2^(shift-1)) >> shift, -128, 127)",
+        "multiplier": 5463,
+        "ratio_approx": 0.000651240348815918,
+        "relative_error": 8.478505709288166e-05,
+        "shift": 23
+      },
+      "type": "conv2d",
+      "weight": {
+        "dtype": "int8",
+        "file": "conv1_w.mem",
+        "order": "OC,IC,KH,KW",
+        "scale": 0.00392691098798917,
+        "shape": [
+          4,
+          1,
+          3,
+          3
+        ],
+        "zero_point": 0
+      }
+    },
+    {
+      "clamp": [
+        0,
+        127
+      ],
+      "input": "conv1",
+      "name": "relu1",
+      "type": "relu"
+    },
+    {
+      "input": "relu1",
+      "kernel": [
+        2,
+        2
+      ],
+      "name": "pool1",
+      "output_shape": [
+        4,
+        15,
+        15
+      ],
+      "padding": 0,
+      "stride": 2,
+      "type": "maxpool"
+    },
+    {
+      "accumulator": {
+        "dtype": "int32",
+        "max_abs_bound": 152831
+      },
+      "bias": {
+        "dtype": "int32",
+        "file": "conv2_b.mem",
+        "shape": [
+          8
+        ]
+      },
+      "conv": {
+        "cross_correlation": true,
+        "kernel": [
+          3,
+          3
+        ],
+        "padding": 0,
+        "stride": 1
+      },
+      "input": {
+        "dtype": "int8",
+        "scale": 0.02364464256707139,
+        "shape": [
+          4,
+          15,
+          15
+        ],
+        "zero_point": 0
+      },
+      "input_scale": 0.02364464256707139,
+      "name": "conv2",
+      "output": {
+        "activation": "relu",
+        "dtype": "int8",
+        "real_max": [
+          0.0,
+          3.443826913833618
+        ],
+        "scale": 0.027116747353020616,
+        "shape": [
+          8,
+          13,
+          13
+        ],
+        "zero_point": 0
+      },
+      "output_scale": 0.027116747353020616,
+      "requant": {
+        "formula": "clamp((acc * multiplier + 2^(shift-1)) >> shift, -128, 127)",
+        "multiplier": 2445,
+        "ratio_approx": 0.0046634674072265625,
+        "relative_error": 3.0052101066348798e-05,
+        "shift": 19
+      },
+      "type": "conv2d",
+      "weight": {
+        "dtype": "int8",
+        "file": "conv2_w.mem",
+        "order": "OC,IC,KH,KW",
+        "scale": 0.005348114986119308,
+        "shape": [
+          8,
+          4,
+          3,
+          3
+        ],
+        "zero_point": 0
+      }
+    },
+    {
+      "clamp": [
+        0,
+        127
+      ],
+      "input": "conv2",
+      "name": "relu2",
+      "type": "relu"
+    },
+    {
+      "input": "relu2",
+      "kernel": [
+        2,
+        2
+      ],
+      "name": "pool2",
+      "output_shape": [
+        8,
+        6,
+        6
+      ],
+      "padding": 0,
+      "stride": 2,
+      "type": "maxpool"
+    },
+    {
+      "accumulator": {
+        "dtype": "int32",
+        "max_abs_bound": 4572
+      },
+      "divisor": 36,
+      "input": {
+        "dtype": "int8",
+        "scale": 0.027116747353020616,
+        "shape": [
+          8,
+          6,
+          6
+        ],
+        "zero_point": 0
+      },
+      "name": "gap",
+      "output": {
+        "dtype": "int8",
+        "real_max": [
+          0.0,
+          2.9963297843933105
+        ],
+        "scale": 0.023593147908608746,
+        "shape": [
+          8
+        ],
+        "zero_point": 0
+      },
+      "requant": {
+        "formula": "clamp((sum * multiplier + 2^(shift-1)) >> shift, -128, 127)",
+        "multiplier": 133909,
+        "ratio_approx": 0.03192639350891113,
+        "relative_error": 1.5163975813803794e-06,
+        "shift": 22
+      },
+      "type": "global_average_pool"
+    },
+    {
+      "accumulator": {
+        "dtype": "int32",
+        "max_abs_bound": 59246
+      },
+      "bias": {
+        "dtype": "int32",
+        "file": "fc_b.mem",
+        "shape": [
+          2
+        ]
+      },
+      "input": {
+        "dtype": "int8",
+        "scale": 0.023593147908608746,
+        "shape": [
+          8
+        ],
+        "zero_point": 0
+      },
+      "name": "fc",
+      "output": {
+        "argmax_tie": "PRESENT",
+        "dtype": "int32",
+        "score_scale": 0.0001063456575259128,
+        "shape": [
+          2
+        ]
+      },
+      "type": "linear",
+      "weight": {
+        "dtype": "int8",
+        "file": "fc_w.mem",
+        "order": "OC,IC",
+        "scale": 0.00450748064386563,
+        "shape": [
+          2,
+          8
+        ],
+        "zero_point": 0
+      }
+    }
+  ],
+  "quantization_error": {
+    "conv1_weight_max_abs": 0.0019005998147754166,
+    "conv2_weight_max_abs": 0.002648308667845614,
+    "fc_weight_max_abs": 0.0021779004513747813
+  },
+  "rounding": "half_up_ties_toward_positive_infinity",
+  "rounding_formula": "(x + 2^(shift-1)) >> shift with arithmetic shift",
+  "saturation": {
+    "max": 127,
+    "min": -128
+  },
+  "scales": {
+    "conv1_output": 0.02364464256707139,
+    "conv1_weight": 0.00392691098798917,
+    "conv2_output": 0.027116747353020616,
+    "conv2_weight": 0.005348114986119308,
+    "fc_weight": 0.00450748064386563,
+    "gap_output": 0.023593147908608746,
+    "input": 0.00392156862745098
+  },
+  "score_scale": 0.0001063456575259128,
+  "source_checkpoint": {
+    "arch": {
+      "conv1_channels": 4,
+      "conv2_channels": 8,
+      "input_size": 32,
+      "normalization": "uint8_div_255",
+      "num_classes": 2
+    },
+    "seed": 42
+  },
+  "source_model": "models/preview_20261104_model_fp32.pt",
+  "version": 1,
+  "weight_quantization": "per-tensor symmetric int8, scale=max_abs/127, q in [-127,127]"
+}

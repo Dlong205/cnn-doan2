@@ -1,0 +1,54 @@
+# --- target ---
+CONFIG_IDF_TARGET="esp32s3"
+
+# --- PSRAM (required: VGA/SVGA framebuffers do not fit in internal SRAM) ---
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# --- flash ---
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# --- perf ---
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+
+# --- console on the CH340 UART ---
+# UVC takes over USB-OTG, which shares GPIO19/20 with USB-Serial-JTAG, so the
+# native port cannot also be a console. Logs and flashing both use COM6.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# --- UVC webcam on the native USB port ---
+CONFIG_TINYUSB_RHPORT_FS=y
+CONFIG_TUSB_PRODUCT="OV2640 ESP32-S3"
+CONFIG_TUSB_MANUFACTURER="DIY"
+CONFIG_FORMAT_MJPEG_CAM1=y
+# Bulk mode with a 128-byte UVC payload works around the Zynq Linux 5.15
+# UVC driver's single-packet allocation bug. USB endpoint MPS stays 64.
+CONFIG_UVC_MODE_BULK_CAM1=y
+CONFIG_FRAMESIZE_SVGA=y
+CONFIG_UVC_CAM1_FRAMESIZE_WIDTH=640
+# NOTE: HEIGT, not HEIGHT -- the typo is in the component's own Kconfig
+CONFIG_UVC_CAM1_FRAMESIZE_HEIGT=480
+CONFIG_UVC_CAM1_FRAMERATE=15
+# Advertise only VGA so the host cannot silently negotiate a smaller frame.
+CONFIG_UVC_CAM1_MULTI_FRAMESIZE=n
+
+# --- camera DMA straight into PSRAM ---
+# Use PSRAM DMA as in the upstream firmware.
+CONFIG_CAMERA_PSRAM_DMA=y
+
+# frame_copy_cnt = recv_size / dma_half_buffer_size, and cam_hal raises
+# "DMA overflow" when a frame needs more copies than that budget allows.
+# Preserve upstream's larger JPEG budget for boards with 8 MB PSRAM.
+CONFIG_CAMERA_JPEG_MODE_FRAME_SIZE_CUSTOM=y
+CONFIG_CAMERA_JPEG_MODE_FRAME_SIZE=1048576
+
+# Octal PSRAM uses 64-byte wrap bursts; a 32-byte cache line mismatches it.
+# CONFIG_ESP32S3_DATA_CACHE_LINE_64B caused a reset loop on this board - left off

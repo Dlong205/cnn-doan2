@@ -1,0 +1,73 @@
+{
+  "args": {
+    "batch_size": 16,
+    "class_weights": false,
+    "conv1_channels": 4,
+    "conv2_channels": 8,
+    "device": "cpu",
+    "epochs": 80,
+    "lr": 0.001,
+    "num_workers": 0,
+    "out": "models/preview_20261104_R3.pt",
+    "patience": 15,
+    "results_dir": "results/preview_20261104/R3",
+    "seed": 42,
+    "splits_dir": "data/splits/preview_20261104/R3",
+    "weight_decay": 0.0001
+  },
+  "best_epoch": 1,
+  "best_val_balanced_accuracy": 0.5,
+  "created_utc": "2026-11-04T09:45:07+00:00",
+  "device": "cpu",
+  "metrics": {
+    "test": {
+      "accuracy": "0.543478",
+      "balanced_accuracy": "0.500000",
+      "f1_missing": "0.704225",
+      "fn": 0,
+      "fp": 21,
+      "loss": "0.689261",
+      "model": "tinycnn_fp32",
+      "n": 46,
+      "precision_missing": "0.543478",
+      "recall_missing": "1.000000",
+      "recall_present": "0.000000",
+      "split": "test",
+      "tn": 0,
+      "tp": 25
+    },
+    "train": {
+      "accuracy": "0.530303",
+      "balanced_accuracy": "0.500000",
+      "f1_missing": "0.693069",
+      "fn": 0,
+      "fp": 62,
+      "loss": "0.689237",
+      "model": "tinycnn_fp32",
+      "n": 132,
+      "precision_missing": "0.530303",
+      "recall_missing": "1.000000",
+      "recall_present": "0.000000",
+      "split": "train",
+      "tn": 0,
+      "tp": 70
+    },
+    "val": {
+      "accuracy": "0.522727",
+      "balanced_accuracy": "0.500000",
+      "f1_missing": "0.686567",
+      "fn": 0,
+      "fp": 21,
+      "loss": "0.688887",
+      "model": "tinycnn_fp32",
+      "n": 44,
+      "precision_missing": "0.522727",
+      "recall_missing": "1.000000",
+      "recall_present": "0.000000",
+      "split": "val",
+      "tn": 0,
+      "tp": 23
+    }
+  },
+  "train_seconds": 0.9288320541381836
+}

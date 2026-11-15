@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "camera": {
+    "index": 0,
+    "width": 1280,
+    "height": 720,
+    "exposure": null,
+    "focus": null,
+    "autofocus": null
+  },
+  "board": {
+    "board_id": "B1",
+    "roi_id": "R1"
+  },
+  "roi": {
+    "mode": "normalized",
+    "x": 0.375,
+    "y": 0.2778,
+    "w": 0.25,
+    "h": 0.4444
+  },
+  "split": {
+    "seed": 42,
+    "val_ratio": 0.2,
+    "test_ratio": 0.2
+  },
+  "serial": {
+    "port": "/dev/ttyUSB0",
+    "baud": 115200,
+    "timeout_s": 2.0,
+    "retries": 2
+  }
+}
